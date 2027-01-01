@@ -44,7 +44,7 @@ Each logic step is test-first: failing test, code to pass it, tidy up, all tests
 ### C. Storage (test-first, against a real temporary SQLite file)
 - [x] 7. Add, edit and list habits, oldest first. They are still there after reopening.
 - [x] 8. Lay and remove a tile. One tick per habit per day.
-- [ ] 9. Delete a habit and its history together.
+- [x] 9. Delete a habit and its history together.
 
 ### D. Screens (checked by running the app against the screenshots)
 - [ ] 10. Colours for light and dark, Gabarito, app icon, the 36 tiles.
