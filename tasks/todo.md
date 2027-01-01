@@ -1,0 +1,71 @@
+# Mosaic for Android: plan
+
+**Status: approved 2027-01-01, running step by step (go-ahead needed before each step)**
+
+Goal: the Mosaic habit tracker as a .NET MAUI app on one Android phone. Screens in C#, data in SQLite.
+Design and rules come from `mosaic-reference/DESIGN.md`.
+
+Not building: server, sync, login, backup, reminders, other platforms.
+
+## Structure
+
+| Project | What it holds | Why separate |
+| --- | --- | --- |
+| `src/Mosaic.Core` | Dates, streaks, habits, the SQLite store | No Android code, so its tests run on the PC in seconds |
+| `src/Mosaic.App` | Screens, tile images, fonts, Android settings | Needs the Android tools to build |
+| `tests/Mosaic.Core.Tests` | xUnit tests | |
+
+- Days are `DateOnly` in code and `YYYY-MM-DD` text in the database. `DateOnly` has no time or time zone, so a day cannot shift.
+- The store sits behind an interface (`IHabitStore`), because storage is the part most likely to change.
+- "Today" comes from .NET's built-in `TimeProvider`, so tests can set the date.
+- Package: `Microsoft.Data.Sqlite`. It lets the database itself enforce "one tick per habit per day" with a two-column key. The alternative, `sqlite-net-pcl`, needs less code but does not support such keys.
+
+## Git
+
+- `main` always builds and passes its tests.
+- From step 3 on, each feature gets its own branch, such as `feature/streaks`. It is merged into `main` once checked.
+- The signing key and its password never go into the repo.
+
+## Steps
+
+Each logic step is test-first: failing test, code to pass it, tidy up, all tests green.
+
+### A. Set up
+- [x] 1. Install the tools: `maui-android` workload, Microsoft OpenJDK 21, Android SDK (in `C:\Android\Sdk`). Checked: an empty MAUI app built to an APK with 0 warnings and 0 errors.
+- [ ] 2. Create the solution and three projects, `git init`, `.gitignore`, and a private GitHub repo. Check: an empty app builds to an APK, the test project runs, and `main` is on GitHub.
+
+### B. Rules (test-first)
+- [ ] 3. Dates: port the web test "dates cross months, years and clock changes".
+- [ ] 4. Streaks: port the web test "today can still be open, rest days are skipped, gaps end it". Add: an unplanned day counts if done.
+- [ ] 5. Line under the date: "3 left today", "All done for today", "Nothing planned today", or blank with no habits.
+- [ ] 6. Habit checks: name needed, 60 characters at most, at least one day. New habits get the next colour and pattern.
+
+### C. Storage (test-first, against a real temporary SQLite file)
+- [ ] 7. Add, edit and list habits, oldest first. They are still there after reopening.
+- [ ] 8. Lay and remove a tile. One tick per habit per day.
+- [ ] 9. Delete a habit and its history together.
+
+### D. Screens (checked by running the app against the screenshots)
+- [ ] 10. Colours for light and dark, Gabarito, app icon, the 36 tiles.
+- [ ] 11. Today screen: date, habit rows, streak line, and the "Start with one habit" state.
+- [ ] 12. Tap to lay or remove a tile, with the 0.22 s settle. No animation if the phone has them turned off.
+- [ ] 13. Add and edit sheet, with the delete question.
+- [ ] 14. History sheet: month grid, arrows, correcting past days.
+- [ ] 15. Refresh when the app is reopened, and when midnight passes while it is open.
+
+### E. Finish
+- [ ] 16. Turn off Android's automatic cloud backup, which is on by default. Check the app asks for no internet permission.
+- [ ] 17. Full check: all tests, light and dark, large text, TalkBack labels, a 60-character name, Turkish letters, late-evening taps.
+- [ ] 18. Signed APK, installed on the phone. The signing key must be kept: without it, updates mean uninstalling, which deletes her history.
+- [ ] 19. Short README: how to build, install and update.
+
+## Needed from you
+- Step 10 onwards: a phone connected by USB with USB debugging on, or approval to install an Android emulator (several GB).
+- Step 18: you choose and type the signing key password yourself.
+
+## Bugs
+
+| Bug | Where | Severity | Status |
+|-----|-------|----------|--------|
+| The web history sheet says "1 in a row now", but DESIGN.md shows streaks only from 2 up. Proposed for the new app: show the streak sentence from 2 up, otherwise leave it out. This also drops "No streak right now", which reads as a small guilt note. | `mosaic-reference/web-source/app.js`, `renderDetail` | Low | open |
+| If saving fails, the web app still shows the tile as laid. The new app will save first, then show it. | `mosaic-reference/web-source/app.js`, `save` | Medium | open |

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mosaic</title>
+<meta name="theme-color" content="#e6eef2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#142033" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<header>
+  <h1 id="date"></h1>
+  <p id="left"></p>
+</header>
+<main>
+  <div id="empty" hidden>
+    <h2>Start with one habit</h2>
+    <p>Each day you keep it, you lay a tile. The tiles build up into a picture of your month.</p>
+  </div>
+  <div id="list"></div>
+  <button id="add" class="primary" type="button">Add a habit</button>
+</main>
+<footer><p id="status" role="status"></p></footer>
+
+<dialog id="detail" aria-labelledby="detail-name">
+  <h2 id="detail-name"></h2>
+  <p id="detail-sum"></p>
+  <div class="monthbar">
+    <button id="prev" type="button" aria-label="Previous month">‹</button>
+    <strong id="month" aria-live="polite"></strong>
+    <button id="next" type="button" aria-label="Next month">›</button>
+  </div>
+  <div id="grid"></div>
+  <div class="actions">
+    <button id="change" type="button">Edit habit</button>
+    <button id="close" class="primary" type="button">Done</button>
+  </div>
+</dialog>
+
+<dialog id="edit" aria-labelledby="edit-title">
+  <form id="form" novalidate>
+    <h2 id="edit-title"></h2>
+    <label class="field">Name <input id="name" maxlength="60" autocomplete="off" placeholder="Read for 10 minutes"></label>
+    <div id="picks"></div>
+    <p id="error" role="alert"></p>
+    <div class="actions">
+      <button id="cancel" type="button">Cancel</button>
+      <button id="save" class="primary" type="submit"></button>
+    </div>
+    <button id="remove" class="danger" type="button">Delete habit</button>
+  </form>
+</dialog>
+</body>
+</html>
