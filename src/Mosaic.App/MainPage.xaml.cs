@@ -1,23 +1,19 @@
-﻿namespace Mosaic.App;
+using Mosaic.Core;
+
+namespace Mosaic.App;
 
 public partial class MainPage : ContentPage
 {
-	int count = 0;
-
 	public MainPage()
 	{
 		InitializeComponent();
-	}
-
-	private void OnCounterClicked(object? sender, EventArgs e)
-	{
-		count++;
-
-		if (count == 1)
-			CounterBtn.Text = $"Clicked {count} time";
-		else
-			CounterBtn.Text = $"Clicked {count} times";
-
-		SemanticScreenReader.Announce(CounterBtn.Text);
+		for (var i = 0; i < 6; i++)
+		{
+			Tiles.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Star));
+			Tiles.RowDefinitions.Add(new RowDefinition(GridLength.Auto));
+		}
+		for (var pattern = 0; pattern < 6; pattern++)
+			for (var colour = 0; colour < 6; colour++)
+				Tiles.Add(new Image { Source = new TileStyle(colour, pattern).ImageName + ".png" }, colour, pattern);
 	}
 }
