@@ -1,6 +1,6 @@
 namespace Mosaic.Core;
 
-/// <summary>Where habits are kept between visits.</summary>
+/// <summary>Where habits and their tiles are kept between visits.</summary>
 public interface IHabitStore
 {
     /// <summary>Adds the habit, or updates it if it was saved before.</summary>
@@ -8,4 +8,13 @@ public interface IHabitStore
 
     /// <summary>All habits, oldest first.</summary>
     IReadOnlyList<Habit> ListHabits();
+
+    /// <summary>Marks the habit as done on that day.</summary>
+    void LayTile(Guid habitId, DateOnly day);
+
+    /// <summary>Marks the habit as not done on that day.</summary>
+    void RemoveTile(Guid habitId, DateOnly day);
+
+    /// <summary>Every day the habit was done.</summary>
+    IReadOnlySet<DateOnly> GetDoneDays(Guid habitId);
 }
