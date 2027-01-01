@@ -38,7 +38,7 @@ Each logic step is test-first: failing test, code to pass it, tidy up, all tests
 ### B. Rules (test-first)
 - [x] 3. Dates: port the web test "dates cross months, years and clock changes". Also days to and from `YYYY-MM-DD` text, whatever calendar the phone uses.
 - [x] 4. Streaks: port the web test "today can still be open, rest days are skipped, gaps end it". Also: an unplanned day counts if done, and no history counts as 0.
-- [ ] 5. Line under the date: "3 left today", "All done for today", "Nothing planned today", or blank with no habits.
+- [x] 5. Line under the date: "3 left today", "All done for today", "Nothing planned today", or blank with no habits.
 - [ ] 6. Habit checks: name needed, 60 characters at most, at least one day. New habits get the next colour and pattern.
 
 ### C. Storage (test-first, against a real temporary SQLite file)
