@@ -5,7 +5,7 @@ public class TodaySummaryTests
     private const int Friday = 4, Saturday = 5;
     private static readonly DateOnly Today = new(2027, 1, 1); // a Friday
 
-    private static Habit PlannedOn(params int[] weekdays) => new(Guid.NewGuid(), weekdays.ToHashSet());
+    private static Habit PlannedOn(params int[] weekdays) => TestHabits.PlannedOn(weekdays);
 
     private static HashSet<Guid> Done(params Habit[] habits) => [.. habits.Select(habit => habit.Id)];
 
