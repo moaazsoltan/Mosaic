@@ -52,17 +52,18 @@ Each logic step is test-first: failing test, code to pass it, tidy up, all tests
 - [ ] 12. Tap to lay or remove a tile, with the 0.22 s settle. No animation if the phone has them turned off.
 - [ ] 13. Add and edit sheet, with the delete question.
 - [ ] 14. History sheet: month grid, arrows, correcting past days.
-- [ ] 15. Refresh when the app is reopened, and when midnight passes while it is open.
+- [ ] 15. Year view in the History sheet, inspired by Pixa: 12 month columns by 31 day rows, one small square per day in the habit's colour. Arrows change year, but not past this one. Squares are too small to tap well, so tapping a month opens it in the month view, where days can be corrected.
+- [ ] 16. Refresh when the app is reopened, and when midnight passes while it is open.
 
 ### E. Finish
-- [ ] 16. Turn off Android's automatic cloud backup, which is on by default. Check the app asks for no internet permission.
-- [ ] 17. Full check: all tests, light and dark, large text, TalkBack labels, a 60-character name, Turkish letters, late-evening taps.
-- [ ] 18. Signed APK, installed on the phone. The signing key must be kept: without it, updates mean uninstalling, which deletes her history.
-- [ ] 19. Short README: how to build, install and update.
+- [ ] 17. Turn off Android's automatic cloud backup, which is on by default. Check the app asks for no internet permission.
+- [ ] 18. Full check: all tests, light and dark, large text, TalkBack labels, a 60-character name, Turkish letters, late-evening taps.
+- [ ] 19. Signed APK, installed on the phone. The signing key must be kept: without it, updates mean uninstalling, which deletes her history.
+- [ ] 20. Short README: how to build, install and update.
 
 ## Needed from you
-- Nothing for steps 11 to 17: an Android emulator is installed (a Pixel 7 called `Mosaic`).
-- Step 18: you choose and type the signing key password yourself.
+- Nothing for steps 11 to 18: an Android emulator is installed (a Pixel 7 called `Mosaic`).
+- Step 19: you choose and type the signing key password yourself.
 
 ## Bugs
 
