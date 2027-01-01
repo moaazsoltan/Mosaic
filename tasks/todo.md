@@ -25,6 +25,7 @@ Not building: server, sync, login, backup, reminders, other platforms.
 - `main` always builds and passes its tests.
 - From step 3 on, each feature gets its own branch, such as `feature/streaks`. It is merged into `main` once checked.
 - The signing key and its password never go into the repo.
+- Claude commits and merges locally. Pushing is done from GitHub Desktop.
 
 ## Steps
 
@@ -32,7 +33,7 @@ Each logic step is test-first: failing test, code to pass it, tidy up, all tests
 
 ### A. Set up
 - [x] 1. Install the tools: `maui-android` workload, Microsoft OpenJDK 21, Android SDK (in `C:\Android\Sdk`). Checked: an empty MAUI app built to an APK with 0 warnings and 0 errors.
-- [ ] 2. Create the solution and three projects, `git init`, `.gitignore`, and a private GitHub repo. Check: an empty app builds to an APK, the test project runs, and `main` is on GitHub.
+- [x] 2. Create the solution and three projects, `git init`, `.gitignore`, and a private GitHub repo. Checked: the empty app built to an APK, the test project ran, and `main` is on GitHub.
 
 ### B. Rules (test-first)
 - [ ] 3. Dates: port the web test "dates cross months, years and clock changes".
