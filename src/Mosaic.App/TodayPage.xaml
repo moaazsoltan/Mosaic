@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:Mosaic.App"
+             xmlns:core="clr-namespace:Mosaic.Core;assembly=Mosaic.Core"
+             x:Class="Mosaic.App.TodayPage"
+             x:DataType="core:TodayScreen"
+             SafeAreaEdges="Container">
+    <ScrollView>
+        <VerticalStackLayout Padding="16,24,16,16">
+            <Label Text="{Binding DateText}" Style="{StaticResource DateTitle}" SemanticProperties.HeadingLevel="Level1" />
+            <Label Text="{Binding Summary}" Style="{StaticResource Quiet}" Margin="0,6,0,0" MinimumHeightRequest="24" />
+
+            <Grid IsVisible="{Binding HasHabits}" ColumnDefinitions="*,*,*,*,*,*,2*" ColumnSpacing="5" Margin="0,16,0,0"
+                  AutomationProperties.ExcludedWithChildren="True">
+                <Label Grid.Column="0" Text="{Binding DayLabels[0]}" Style="{StaticResource SmallQuiet}" HorizontalTextAlignment="Center" />
+                <Label Grid.Column="1" Text="{Binding DayLabels[1]}" Style="{StaticResource SmallQuiet}" HorizontalTextAlignment="Center" />
+                <Label Grid.Column="2" Text="{Binding DayLabels[2]}" Style="{StaticResource SmallQuiet}" HorizontalTextAlignment="Center" />
+                <Label Grid.Column="3" Text="{Binding DayLabels[3]}" Style="{StaticResource SmallQuiet}" HorizontalTextAlignment="Center" />
+                <Label Grid.Column="4" Text="{Binding DayLabels[4]}" Style="{StaticResource SmallQuiet}" HorizontalTextAlignment="Center" />
+                <Label Grid.Column="5" Text="{Binding DayLabels[5]}" Style="{StaticResource SmallQuiet}" HorizontalTextAlignment="Center" />
+                <Label Grid.Column="6" Text="{Binding DayLabels[6]}" Style="{StaticResource SmallQuiet}" HorizontalTextAlignment="Center" />
+            </Grid>
+            <VerticalStackLayout IsVisible="{Binding HasHabits}" BindableLayout.ItemsSource="{Binding Rows}">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="core:HabitRow">
+                        <local:HabitRowView Margin="0,24,0,0" />
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="8" Margin="0,40,0,0">
+                <VerticalStackLayout.Triggers>
+                    <DataTrigger TargetType="VerticalStackLayout" Binding="{Binding HasHabits}" Value="True">
+                        <Setter Property="IsVisible" Value="False" />
+                    </DataTrigger>
+                </VerticalStackLayout.Triggers>
+                <Label Text="Start with one habit" Style="{StaticResource SheetTitle}" SemanticProperties.HeadingLevel="Level2" />
+                <Label Text="Each day you keep it, you lay a tile. The tiles build up into a picture of your month." Style="{StaticResource Quiet}" />
+            </VerticalStackLayout>
+
+            <Button Text="Add a habit" Style="{StaticResource MainButton}" MinimumHeightRequest="52" Margin="0,32,0,16" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

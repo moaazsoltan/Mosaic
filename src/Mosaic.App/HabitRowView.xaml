@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Grid xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+      xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+      xmlns:local="clr-namespace:Mosaic.App"
+      xmlns:core="clr-namespace:Mosaic.Core;assembly=Mosaic.Core"
+      x:Class="Mosaic.App.HabitRowView"
+      x:DataType="core:HabitRow"
+      ColumnDefinitions="*,*,*,*,*,*,2*"
+      RowDefinitions="Auto,Auto"
+      ColumnSpacing="5" RowSpacing="5">
+    <VerticalStackLayout Grid.ColumnSpan="6" Padding="0,4" MinimumHeightRequest="44" VerticalOptions="End">
+        <Label Text="{Binding Name}" Style="{StaticResource HabitName}" />
+        <Label Text="{Binding StreakText}" Style="{StaticResource SmallQuiet}" />
+    </VerticalStackLayout>
+    <local:TileView Grid.Row="1" Grid.Column="0" BindingContext="{Binding Tiles[0]}" />
+    <local:TileView Grid.Row="1" Grid.Column="1" BindingContext="{Binding Tiles[1]}" />
+    <local:TileView Grid.Row="1" Grid.Column="2" BindingContext="{Binding Tiles[2]}" />
+    <local:TileView Grid.Row="1" Grid.Column="3" BindingContext="{Binding Tiles[3]}" />
+    <local:TileView Grid.Row="1" Grid.Column="4" BindingContext="{Binding Tiles[4]}" />
+    <local:TileView Grid.Row="1" Grid.Column="5" BindingContext="{Binding Tiles[5]}" />
+    <!-- Today's tile is as tall as the row. The extra margin sets it apart. -->
+    <local:TileView Grid.RowSpan="2" Grid.Column="6" BindingContext="{Binding Tiles[6]}"
+                    Margin="3,0,0,0" VerticalOptions="End" />
+</Grid>
