@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" xmlns:local="clr-namespace:Mosaic.App" x:Class="Mosaic.App.LogEditorPage" NavigationPage.HasNavigationBar="False" SafeAreaEdges="None">
+    <Grid SafeAreaEdges="None">
+        <ScrollView SafeAreaEdges="All">
+            <VerticalStackLayout Padding="16,24,16,16" Spacing="8">
+                <Label x:Name="PageTitle" Style="{StaticResource DateTitle}" SemanticProperties.HeadingLevel="Level1" />
+                <Label Text="Name" Style="{StaticResource HabitName}" Margin="0,12,0,0" />
+                <Border Style="{StaticResource Field}">
+                    <Entry x:Name="LogTitle" Placeholder="Mood 🌤" />
+                </Border>
+                <Label Text="Colours" Style="{StaticResource HabitName}" Margin="0,16,0,0" />
+                <Label Text="Give each colour a meaning. Tap a square to change its colour." Style="{StaticResource Quiet}" />
+                <VerticalStackLayout x:Name="Colours" Spacing="8" />
+                <Button x:Name="AddColour" Text="Add a colour" Style="{StaticResource QuietButton}" />
+                <Label x:Name="Problem" Style="{StaticResource Problem}" MinimumHeightRequest="24" Margin="0,8,0,0" />
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                    <Button x:Name="Cancel" Text="Cancel" Style="{StaticResource QuietButton}" />
+                    <Button x:Name="Save" Grid.Column="1" Style="{StaticResource MainButton}" />
+                </Grid>
+                <Button x:Name="Delete" Text="Delete log" Style="{StaticResource DangerButton}" />
+            </VerticalStackLayout>
+        </ScrollView>
+        <local:ColourPicker x:Name="Picker" />
+    </Grid>
+</ContentPage>

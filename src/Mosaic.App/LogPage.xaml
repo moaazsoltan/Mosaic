@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" xmlns:local="clr-namespace:Mosaic.App" x:Class="Mosaic.App.LogPage" NavigationPage.HasNavigationBar="False" SafeAreaEdges="None">
+    <Grid SafeAreaEdges="None">
+        <ScrollView SafeAreaEdges="Container">
+            <VerticalStackLayout Padding="12,8,12,16" Spacing="8">
+                <Grid ColumnDefinitions="48,*,Auto">
+                    <Button x:Name="Back" Text="‹" Style="{StaticResource IconButton}" SemanticProperties.Description="Back" />
+                    <Label x:Name="LogTitle" Grid.Column="1" Style="{StaticResource SheetTitle}" VerticalOptions="Center" LineBreakMode="TailTruncation" SemanticProperties.HeadingLevel="Level1" />
+                    <Button x:Name="Edit" Grid.Column="2" Text="Edit" Style="{StaticResource QuietButton}" Padding="18,0" VerticalOptions="Center" />
+                </Grid>
+                <Grid ColumnDefinitions="48,*,48,Auto,Auto" ColumnSpacing="4">
+                    <Button x:Name="Previous" Text="‹" Style="{StaticResource IconButton}" SemanticProperties.Description="Earlier" />
+                    <Label x:Name="Period" Grid.Column="1" Style="{StaticResource HabitName}" HorizontalTextAlignment="Center" VerticalOptions="Center" />
+                    <Button x:Name="Next" Grid.Column="2" Text="›" Style="{StaticResource IconButton}" SemanticProperties.Description="Later" />
+                    <Button x:Name="YearTab" Grid.Column="3" Text="Year" Padding="16,0" />
+                    <Button x:Name="MonthTab" Grid.Column="4" Text="Month" Padding="16,0" />
+                </Grid>
+                <Grid x:Name="YearView" ColumnDefinitions="*,96" ColumnSpacing="8">
+                    <local:YearGridView x:Name="YearGrid" VerticalOptions="Start" />
+                    <VerticalStackLayout x:Name="YearKey" Grid.Column="1" Spacing="2" />
+                </Grid>
+                <VerticalStackLayout x:Name="MonthView" Spacing="16" Padding="4,0">
+                    <Grid x:Name="MonthGrid" ColumnDefinitions="*,*,*,*,*,*,*" ColumnSpacing="5" RowSpacing="5" />
+                    <FlexLayout x:Name="MonthKey" Wrap="Wrap" />
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+        </ScrollView>
+        <local:DaySheet x:Name="Sheet" />
+    </Grid>
+</ContentPage>

@@ -6,11 +6,11 @@
 
 Built in one go so it can be judged as a working app. Nothing is merged into `main` until it has been looked at.
 
-- [ ] P1. Logs with their own named colours. Up to four colours and a note per day.
-- [ ] P2. Save all of it in SQLite.
-- [ ] P3. Home: every log with today's colour. Add, edit and delete a log.
-- [ ] P4. Log screen: year grid and month calendar, tap a day to colour it, highlight one colour.
-- [ ] P5. Check on the emulator: taps, back button, light and dark, reopening.
+- [x] P1. Logs with their own named colours. Up to four colours and a note per day.
+- [x] P2. Save all of it in SQLite.
+- [x] P3. Home: every log with today's colour. Add, edit and delete a log.
+- [x] P4. Log screen: year grid and month calendar, tap a day to colour it, highlight one colour.
+- [x] P5. Check on the emulator: taps, back button, light and dark, reopening.
 
 Left out for now: reminders, widgets, photos, statistics, goals, sharing and export. Streaks and planned days do not fit this version.
 

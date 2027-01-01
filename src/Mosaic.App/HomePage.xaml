@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" xmlns:local="clr-namespace:Mosaic.App" x:Class="Mosaic.App.HomePage" NavigationPage.HasNavigationBar="False" SafeAreaEdges="None">
+    <Grid SafeAreaEdges="None">
+        <ScrollView SafeAreaEdges="Container">
+            <VerticalStackLayout Padding="16,24,16,16" Spacing="12">
+                <Label x:Name="DateTitle" Style="{StaticResource DateTitle}" SemanticProperties.HeadingLevel="Level1" />
+                <VerticalStackLayout x:Name="Empty" Spacing="8" Margin="0,28,0,8">
+                    <Label Text="Start with one log" Style="{StaticResource SheetTitle}" />
+                    <Label Text="Follow anything: your mood, sleep, reading. Pick colours that mean something to you, and colour in one pixel a day." Style="{StaticResource Quiet}" />
+                </VerticalStackLayout>
+                <VerticalStackLayout x:Name="Logs" Spacing="12" Margin="0,12,0,0" />
+                <Button x:Name="Add" Text="New log" Style="{StaticResource MainButton}" MinimumHeightRequest="52" Margin="0,12" />
+            </VerticalStackLayout>
+        </ScrollView>
+        <local:DaySheet x:Name="Sheet" />
+    </Grid>
+</ContentPage>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Grid xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" xmlns:local="clr-namespace:Mosaic.App" x:Class="Mosaic.App.ColourPicker" IsVisible="False" SafeAreaEdges="None">
+    <BoxView x:Name="Scrim" Color="#8C0C162A" />
+    <Grid SafeAreaEdges="Container" InputTransparent="True" CascadeInputTransparent="False">
+        <Border Style="{StaticResource Card}" VerticalOptions="End" Margin="8">
+            <VerticalStackLayout Spacing="12">
+                <Grid ColumnDefinitions="*,Auto">
+                    <Label Text="Pick a colour" Style="{StaticResource SheetTitle}" VerticalOptions="Center" />
+                    <ContentView x:Name="Preview" Grid.Column="1" WidthRequest="48" HeightRequest="48" />
+                </Grid>
+                <Grid x:Name="Swatches" ColumnDefinitions="*,*,*,*,*,*" ColumnSpacing="8" RowSpacing="8" />
+                <Label Text="Or mix your own" Style="{StaticResource Quiet}" />
+                <Grid ColumnDefinitions="90,*" RowDefinitions="44,44,44">
+                    <Label Text="Colour" Style="{StaticResource SmallQuiet}" VerticalOptions="Center" />
+                    <Slider x:Name="Hue" Grid.Column="1" SemanticProperties.Description="Colour" />
+                    <Label Grid.Row="1" Text="Strength" Style="{StaticResource SmallQuiet}" VerticalOptions="Center" />
+                    <Slider x:Name="Strength" Grid.Row="1" Grid.Column="1" SemanticProperties.Description="Strength" />
+                    <Label Grid.Row="2" Text="Lightness" Style="{StaticResource SmallQuiet}" VerticalOptions="Center" />
+                    <Slider x:Name="Lightness" Grid.Row="2" Grid.Column="1" SemanticProperties.Description="Lightness" />
+                </Grid>
+                <Button x:Name="Use" Text="Use this colour" Style="{StaticResource MainButton}" />
+            </VerticalStackLayout>
+        </Border>
+    </Grid>
+</Grid>
