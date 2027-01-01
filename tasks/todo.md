@@ -42,7 +42,7 @@ Each logic step is test-first: failing test, code to pass it, tidy up, all tests
 - [x] 6. Habit checks: name needed, spaces trimmed, 60 characters at most, at least one day. New habits start on every day, with the colour and pattern after the newest habit's.
 
 ### C. Storage (test-first, against a real temporary SQLite file)
-- [ ] 7. Add, edit and list habits, oldest first. They are still there after reopening.
+- [x] 7. Add, edit and list habits, oldest first. They are still there after reopening.
 - [ ] 8. Lay and remove a tile. One tick per habit per day.
 - [ ] 9. Delete a habit and its history together.
 
