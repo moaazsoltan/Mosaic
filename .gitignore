@@ -497,3 +497,7 @@ $RECYCLE.BIN/
 .env
 # The extracted folder is committed instead.
 mosaic-reference.zip
+
+# Signing keys never go in the repo
+*.keystore
+*.jks
