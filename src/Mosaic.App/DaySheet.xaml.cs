@@ -30,6 +30,14 @@ public partial class DaySheet : Grid
 		IsVisible = true;
 	}
 
+	/// <summary>The date changed. An open sheet stays on its day, and keeps a note that is being typed.</summary>
+	public void SetToday(DateOnly newToday)
+	{
+		if (!IsVisible) return;
+		today = newToday;
+		ShowHeader();
+	}
+
 	public async Task CloseAsync()
 	{
 		if (!await SaveNoteAsync()) return;
@@ -46,12 +54,17 @@ public partial class DaySheet : Grid
 	{
 		day = newDay;
 		entry = store.GetYear(log.Id, day.Year).GetValueOrDefault(day, DayEntry.Empty);
+		Note.Text = entry.Note;
+		ShowHeader();
+		ShowChoices();
+	}
+
+	private void ShowHeader()
+	{
 		DayTitle.Text = day == today ? "Today" : DayText.FormatLong(day);
 		LogTitle.Text = day.Year == today.Year ? log.Title : $"{log.Title}, {day.Year}";
-		Note.Text = entry.Note;
 		Next.IsEnabled = day < today;
 		Next.Opacity = day < today ? 1 : 0.3;
-		ShowChoices();
 	}
 
 	private void ShowChoices()

@@ -1,6 +1,6 @@
 # Mosaic for Android: plan
 
-**Status: the Pixa-style version replaced the habit tracker on `main` on 2027-01-01. Four steps are left.**
+**Status: the Pixa-style version replaced the habit tracker on `main` on 2027-01-01. Steps 2 to 4 are left.**
 
 Goal: a "year in pixels" app in .NET MAUI for one Android phone. You keep logs, name your own colours, and colour in one pixel a day. Screens in C#, data in SQLite.
 Colours and font come from `mosaic-reference/DESIGN.md`. Its habit screens and streak rules no longer apply.
@@ -37,7 +37,7 @@ Not building: server, sync, login, backup, other platforms. Left out for now: re
 
 ## Left
 
-- [ ] 1. Private and up to date: turn off Android's automatic cloud backup, remove the internet permissions, and move to the new day when midnight passes while the app is open.
+- [x] 1. Private and up to date: turn off Android's automatic cloud backup, remove the internet permissions, and move to the new day when midnight passes while the app is open.
 - [ ] 2. Full check: all tests, large text, TalkBack labels, longest names, many colours, Turkish letters, late-evening taps.
 - [ ] 3. Signed APK, installed on the phone. The signing key must be kept: without it, updates mean uninstalling, which deletes her logs.
 - [ ] 4. Short README: how to build, install and update.

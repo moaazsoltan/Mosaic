@@ -50,6 +50,7 @@ public partial class LogPage : ContentPage, IRefreshable
 		if (log.Colours.All(colour => colour.Id != highlighted)) highlighted = null;
 
 		var today = clock.GetToday();
+		Sheet.SetToday(today);
 		var days = store.GetYear(logId, month.Year);
 		LogTitle.Text = log.Title;
 		Period.Text = showYear ? month.Year.ToString() : month.ToString("MMM yyyy", CultureInfo.InvariantCulture);
