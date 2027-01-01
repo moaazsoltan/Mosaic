@@ -44,7 +44,7 @@ Not building: server, sync, login, backup, other platforms. Left out for now: re
 
 ## The habit version
 
-It is in the history up to commit `2f67234`. Its unfinished tile tapping is on `feature/tap-tiles`.
+It is in the history up to commit `c113bf9`. Its unfinished tile tapping is on `feature/tap-tiles`.
 
 ## Bugs
 
