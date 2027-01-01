@@ -9,9 +9,13 @@ public sealed class SqliteHabitStore : IHabitStore, IDisposable
 
     public SqliteHabitStore(string path)
     {
-        // Pooling would keep the file open after Dispose. One connection is enough here.
-        connection = new SqliteConnection(
-            new SqliteConnectionStringBuilder { DataSource = path, Pooling = false }.ToString());
+        var options = new SqliteConnectionStringBuilder
+        {
+            DataSource = path,
+            Pooling = false, // pooling would keep the file open after Dispose
+            ForeignKeys = true, // makes the database enforce the REFERENCES rule below
+        };
+        connection = new SqliteConnection(options.ToString());
         connection.Open();
         CreateTables();
     }
@@ -31,6 +35,13 @@ public sealed class SqliteHabitStore : IHabitStore, IDisposable
         command.Parameters.AddWithValue("$days", FormatWeekdays(habit.PlannedWeekdays));
         command.Parameters.AddWithValue("$colour", habit.Tile.Colour);
         command.Parameters.AddWithValue("$pattern", habit.Tile.Pattern);
+        command.ExecuteNonQuery();
+    }
+
+    public void Delete(Guid habitId)
+    {
+        using var command = CreateCommand("DELETE FROM habit WHERE id = $habit");
+        command.Parameters.AddWithValue("$habit", habitId.ToString());
         command.ExecuteNonQuery();
     }
 
@@ -80,7 +91,7 @@ public sealed class SqliteHabitStore : IHabitStore, IDisposable
                 colour INTEGER NOT NULL,
                 pattern INTEGER NOT NULL);
             CREATE TABLE IF NOT EXISTS tick (
-                habit_id TEXT NOT NULL,
+                habit_id TEXT NOT NULL REFERENCES habit (id) ON DELETE CASCADE, -- history goes with its habit
                 day TEXT NOT NULL, -- YYYY-MM-DD
                 PRIMARY KEY (habit_id, day)) -- one per habit per day
             """);

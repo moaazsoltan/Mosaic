@@ -1,3 +1,5 @@
+using Microsoft.Data.Sqlite;
+
 namespace Mosaic.Core.Tests;
 
 public sealed class SqliteHabitStoreTests : IDisposable
@@ -116,6 +118,35 @@ public sealed class SqliteHabitStoreTests : IDisposable
         store.RemoveTile(read, NewYear);
 
         Assert.Equal([NewYear.AddDays(-1)], store.GetDoneDays(read));
+        Assert.Equal([NewYear], store.GetDoneDays(yoga));
+    }
+
+    [Fact]
+    public void Delete_OneOfTwoHabits_LeavesTheOther()
+    {
+        var read = SaveHabit("Read");
+        SaveHabit("Yoga");
+
+        store.Delete(read);
+
+        Assert.Equal("Yoga", Assert.Single(store.ListHabits()).Name);
+    }
+
+    [Fact]
+    public void LayTile_HabitDoesNotExist_IsRefused() =>
+        Assert.Throws<SqliteException>(() => store.LayTile(Guid.NewGuid(), NewYear));
+
+    [Fact]
+    public void Delete_HabitWithTiles_RemovesOnlyItsOwnHistory()
+    {
+        var read = SaveHabit("Read");
+        var yoga = SaveHabit("Yoga");
+        store.LayTile(read, NewYear);
+        store.LayTile(yoga, NewYear);
+
+        store.Delete(read);
+
+        Assert.Empty(store.GetDoneDays(read));
         Assert.Equal([NewYear], store.GetDoneDays(yoga));
     }
 }
