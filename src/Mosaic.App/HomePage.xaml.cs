@@ -59,16 +59,18 @@ public partial class HomePage : ContentPage, IRefreshable
 		var text = new VerticalStackLayout
 		{
 			Spacing = 6,
-			VerticalOptions = LayoutOptions.Center,
+			Padding = new Thickness(16, 16, 0, 16),
 			Children = { Ui.Text(log.Title, "HabitName"), Ui.Text(todayText, "SmallQuiet"), strip },
-		};
-		var pixel = new PixelView { Colours = log.ColoursOn(entry), HasNote = entry.Note.Length > 0, WidthRequest = 64, HeightRequest = 64 }
-			.OnTap(() => Sheet.Open(this, store, log, today, today));
-		SemanticProperties.SetDescription(pixel, $"{log.Title}, today, {todayText}. Tap to change.");
+		}.OnTap(async () => await Navigation.PushAsync(new LogPage(store, clock, log.Id)));
+		SemanticProperties.SetDescription(text, $"Open {log.Title}");
+		var pixel = Ui.PixelButton(
+			new PixelView { Colours = log.ColoursOn(entry), HasNote = entry.Note.Length > 0, WidthRequest = 64, HeightRequest = 64, Margin = new Thickness(0, 16, 16, 16) },
+			$"{log.Title}, today, {todayText}{(entry.Note.Length > 0 ? ", has a note" : "")}. Tap to change.",
+			() => Sheet.Open(this, store, log, today, today));
 
 		var row = new Grid { ColumnDefinitions = [new(GridLength.Star), new(GridLength.Auto)], ColumnSpacing = 12, Children = { text } };
 		row.Add(pixel, 1);
-		return new Border { Style = (Style)Application.Current!.Resources["Card"], Content = row }
-			.OnTap(async () => await Navigation.PushAsync(new LogPage(store, clock, log.Id)));
+		// The text and the pixel each take taps, so TalkBack can reach both. A tap on the whole card would hide the pixel from it.
+		return new Border { Style = (Style)Application.Current!.Resources["Card"], Padding = 0, Content = row };
 	}
 }

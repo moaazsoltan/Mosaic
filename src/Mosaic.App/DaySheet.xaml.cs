@@ -3,7 +3,7 @@ using Mosaic.Core;
 namespace Mosaic.App;
 
 /// <summary>Slides over a page to colour one day. Colours save on tap, the note when the day is left.</summary>
-public partial class DaySheet : Grid
+public partial class DaySheet : Sheet
 {
 	private Page page = null!;
 	private ILogStore store = null!;

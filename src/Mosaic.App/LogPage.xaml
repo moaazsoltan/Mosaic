@@ -8,21 +8,24 @@
                     <Label x:Name="LogTitle" Grid.Column="1" Style="{StaticResource SheetTitle}" VerticalOptions="Center" LineBreakMode="TailTruncation" SemanticProperties.HeadingLevel="Level1" />
                     <Button x:Name="Edit" Grid.Column="2" Text="Edit" Style="{StaticResource QuietButton}" Padding="18,0" VerticalOptions="Center" />
                 </Grid>
-                <Grid ColumnDefinitions="48,*,48,Auto,Auto" ColumnSpacing="4">
-                    <Button x:Name="Previous" Text="‹" Style="{StaticResource IconButton}" SemanticProperties.Description="Earlier" />
-                    <Label x:Name="Period" Grid.Column="1" Style="{StaticResource HabitName}" HorizontalTextAlignment="Center" VerticalOptions="Center" />
-                    <Button x:Name="Next" Grid.Column="2" Text="›" Style="{StaticResource IconButton}" SemanticProperties.Description="Later" />
-                    <Button x:Name="YearTab" Grid.Column="3" Text="Year" Padding="16,0" />
-                    <Button x:Name="MonthTab" Grid.Column="4" Text="Month" Padding="16,0" />
-                </Grid>
-                <Grid x:Name="YearView" ColumnDefinitions="*,96" ColumnSpacing="8">
+                <!-- The two halves go on separate lines when the text is large. -->
+                <FlexLayout Wrap="Wrap" JustifyContent="SpaceBetween" AlignItems="Center">
+                    <HorizontalStackLayout>
+                        <Button x:Name="Previous" Text="‹" Style="{StaticResource IconButton}" SemanticProperties.Description="Earlier" />
+                        <Label x:Name="Period" Style="{StaticResource HabitName}" MinimumWidthRequest="84" HorizontalTextAlignment="Center" VerticalOptions="Center" />
+                        <Button x:Name="Next" Text="›" Style="{StaticResource IconButton}" SemanticProperties.Description="Later" />
+                    </HorizontalStackLayout>
+                    <HorizontalStackLayout Spacing="4">
+                        <Button x:Name="YearTab" Text="Year" Padding="16,0" />
+                        <Button x:Name="MonthTab" Text="Month" Padding="16,0" />
+                    </HorizontalStackLayout>
+                </FlexLayout>
+                <Grid x:Name="YearView" ColumnDefinitions="*,Auto" ColumnSpacing="8">
                     <local:YearGridView x:Name="YearGrid" VerticalOptions="Start" />
-                    <VerticalStackLayout x:Name="YearKey" Grid.Column="1" Spacing="2" />
+                    <VerticalStackLayout x:Name="KeyBeside" Grid.Column="1" WidthRequest="96" Spacing="2" />
                 </Grid>
-                <VerticalStackLayout x:Name="MonthView" Spacing="16" Padding="4,0">
-                    <Grid x:Name="MonthGrid" ColumnDefinitions="*,*,*,*,*,*,*" ColumnSpacing="5" RowSpacing="5" />
-                    <FlexLayout x:Name="MonthKey" Wrap="Wrap" />
-                </VerticalStackLayout>
+                <Grid x:Name="MonthGrid" ColumnDefinitions="*,*,*,*,*,*,*" ColumnSpacing="5" RowSpacing="5" Margin="4,0" />
+                <FlexLayout x:Name="KeyBelow" Wrap="Wrap" Margin="4,8" />
             </VerticalStackLayout>
         </ScrollView>
         <local:DaySheet x:Name="Sheet" />

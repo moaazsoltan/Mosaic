@@ -1,26 +1,28 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<Grid xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" xmlns:local="clr-namespace:Mosaic.App" x:Class="Mosaic.App.DaySheet" IsVisible="False" SafeAreaEdges="None">
-    <BoxView x:Name="Scrim" Color="#8C0C162A" />
+<local:Sheet xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" xmlns:local="clr-namespace:Mosaic.App" x:Class="Mosaic.App.DaySheet" IsVisible="False" SafeAreaEdges="None">
+    <BoxView x:Name="Scrim" Color="#8C0C162A" AutomationProperties.IsInAccessibleTree="False" />
     <Grid SafeAreaEdges="All" InputTransparent="True" CascadeInputTransparent="False">
         <Border Style="{StaticResource Card}" VerticalOptions="End" Margin="8">
-            <VerticalStackLayout>
+            <local:ShrinkingGrid RowDefinitions="Auto,*,Auto" RowSpacing="12">
                 <Grid ColumnDefinitions="48,*,48">
                     <Button x:Name="Previous" Text="‹" Style="{StaticResource IconButton}" SemanticProperties.Description="Day before" />
                     <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
                         <Label x:Name="DayTitle" Style="{StaticResource HabitName}" HorizontalTextAlignment="Center" />
-                        <Label x:Name="LogTitle" Style="{StaticResource SmallQuiet}" HorizontalTextAlignment="Center" />
+                        <Label x:Name="LogTitle" Style="{StaticResource SmallQuiet}" HorizontalTextAlignment="Center" MaxLines="2" LineBreakMode="TailTruncation" />
                     </VerticalStackLayout>
                     <Button x:Name="Next" Grid.Column="2" Text="›" Style="{StaticResource IconButton}" SemanticProperties.Description="Day after" />
                 </Grid>
-                <ScrollView MaximumHeightRequest="290" Margin="0,8,0,0">
-                    <VerticalStackLayout x:Name="Choices" Spacing="6" />
-                </ScrollView>
-                <Label x:Name="Hint" Style="{StaticResource SmallQuiet}" Margin="0,8,0,0" />
-                <Border Style="{StaticResource Field}" Margin="0,8,0,12">
+                <ScrollView Grid.Row="1">
+                    <VerticalStackLayout Spacing="8">
+                        <VerticalStackLayout x:Name="Choices" Spacing="6" />
+                        <Label x:Name="Hint" Style="{StaticResource SmallQuiet}" />
+                        <Border Style="{StaticResource Field}" Margin="0">
                     <Entry x:Name="Note" Placeholder="Add a note" MaxLength="500" ReturnType="Done" />
                 </Border>
-                <Button x:Name="Done" Text="Done" Style="{StaticResource MainButton}" />
-            </VerticalStackLayout>
+                    </VerticalStackLayout>
+                </ScrollView>
+                <Button x:Name="Done" Grid.Row="2" Text="Done" Style="{StaticResource MainButton}" />
+            </local:ShrinkingGrid>
         </Border>
     </Grid>
-</Grid>
+</local:Sheet>

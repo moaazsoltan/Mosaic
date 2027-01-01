@@ -52,13 +52,14 @@ public partial class LogEditorPage : ContentPage
 
 	private Grid CreateRow(int index)
 	{
-		var swatch = new PixelView { Colours = [Color.FromArgb(colours[index].Hex)], WidthRequest = 48, HeightRequest = 48 }
-			.OnTap(() => Picker.Open(colours[index].Hex, hex =>
+		var swatch = Ui.PixelButton(
+			new PixelView { Colours = [Color.FromArgb(colours[index].Hex)], WidthRequest = 48, HeightRequest = 48 },
+			$"Change colour {index + 1}",
+			() => Picker.Open(colours[index].Hex, hex =>
 			{
 				colours[index] = colours[index] with { Hex = hex };
 				ShowColours();
 			}));
-		SemanticProperties.SetDescription(swatch, $"Change colour {index + 1}");
 
 		var name = new Entry { Text = colours[index].Name, Placeholder = "What it means", MaxLength = PixelLog.MaxColourNameLength };
 		name.TextChanged += (_, e) => colours[index] = colours[index] with { Name = e.NewTextValue ?? "" };
