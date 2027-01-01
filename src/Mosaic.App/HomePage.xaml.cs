@@ -35,6 +35,7 @@ public partial class HomePage : ContentPage, IRefreshable
 	{
 		var today = clock.GetToday();
 		var logs = store.ListLogs();
+		Sheet.SetToday(today);
 		DateTitle.Text = DayText.FormatLong(today);
 		Empty.IsVisible = logs.Count == 0;
 		Logs.Clear();

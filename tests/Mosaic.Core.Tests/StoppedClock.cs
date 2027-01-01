@@ -1,10 +1,12 @@
 namespace Mosaic.Core.Tests;
 
-/// <summary>A clock that always shows the same local time.</summary>
+/// <summary>A clock that only moves when a test moves it.</summary>
 internal sealed class StoppedClock(DateTimeOffset now) : TimeProvider
 {
-    public override DateTimeOffset GetUtcNow() => now.ToUniversalTime();
+    public DateTimeOffset Now { get; set; } = now;
+
+    public override DateTimeOffset GetUtcNow() => Now.ToUniversalTime();
 
     public override TimeZoneInfo LocalTimeZone =>
-        TimeZoneInfo.CreateCustomTimeZone("test", now.Offset, "test", "test");
+        TimeZoneInfo.CreateCustomTimeZone("test", Now.Offset, "test", "test");
 }
