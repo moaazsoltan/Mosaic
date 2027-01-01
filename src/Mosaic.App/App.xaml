@@ -1,4 +1,6 @@
 ﻿<Application xmlns:local="clr-namespace:Mosaic.App"
+             xmlns:android="clr-namespace:Microsoft.Maui.Controls.PlatformConfiguration.AndroidSpecific;assembly=Microsoft.Maui.Controls"
+             android:Application.WindowSoftInputModeAdjust="Resize"
              x:Class="Mosaic.App.App">
     <Application.Resources>
         <ResourceDictionary>

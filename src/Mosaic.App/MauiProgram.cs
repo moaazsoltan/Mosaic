@@ -17,10 +17,14 @@ public static class MauiProgram
 				fonts.AddFont("Gabarito-Bold.ttf", "GabaritoBold");
 			});
 
+		// Field draws the edge, so Android's own underline is not needed.
+		Microsoft.Maui.Handlers.EntryHandler.Mapper.AppendToMapping("NoUnderline", (handler, _) =>
+			handler.PlatformView.BackgroundTintList = Android.Content.Res.ColorStateList.ValueOf(Android.Graphics.Color.Transparent));
+
 		builder.Services.AddSingleton(TimeProvider.System);
-		builder.Services.AddSingleton<IHabitStore>(
-			_ => new SqliteHabitStore(Path.Combine(FileSystem.AppDataDirectory, "mosaic.db")));
-		builder.Services.AddTransient<TodayPage>();
+		builder.Services.AddSingleton<ILogStore>(
+			_ => new SqliteLogStore(Path.Combine(FileSystem.AppDataDirectory, "logs.db")));
+		builder.Services.AddTransient<HomePage>();
 
 #if DEBUG
 		builder.Logging.AddDebug();

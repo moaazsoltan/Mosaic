@@ -10,7 +10,12 @@ public partial class App : Application
 		this.services = services;
 	}
 
-	// Android can ask for a new window while the app is still running, so each one gets its own page.
-	protected override Window CreateWindow(IActivationState? activationState) =>
-		new(services.GetRequiredService<TodayPage>());
+	// Android can ask for a new window while the app is still running, so each one gets its own pages.
+	protected override Window CreateWindow(IActivationState? activationState)
+	{
+		var pages = new NavigationPage(services.GetRequiredService<HomePage>());
+		var window = new Window(pages);
+		window.Resumed += (_, _) => (pages.CurrentPage as IRefreshable)?.Refresh(); // it may be a new day
+		return window;
+	}
 }
