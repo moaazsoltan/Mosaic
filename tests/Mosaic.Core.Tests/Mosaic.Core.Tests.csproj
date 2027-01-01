@@ -22,9 +22,4 @@
     <ProjectReference Include="..\..\src\Mosaic.Core\Mosaic.Core.csproj" />
   </ItemGroup>
 
-  <!-- The app's tile pictures, so a test can check none is missing. -->
-  <ItemGroup>
-    <None Include="..\..\src\Mosaic.App\Resources\Images\*.svg" LinkBase="tiles" CopyToOutputDirectory="PreserveNewest" />
-  </ItemGroup>
-
 </Project>

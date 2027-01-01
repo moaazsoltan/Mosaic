@@ -1,6 +1,20 @@
 # Mosaic for Android: plan
 
-**Status: approved 2027-01-01, running step by step (go-ahead needed before each step)**
+**Status: trying a Pixa-style version on `feature/pixel-logs` (asked for 2027-01-01). `main` keeps the habit version up to step 11; step 12 is parked on `feature/tap-tiles`.**
+
+## Pixa-style version
+
+Built in one go so it can be judged as a working app. Nothing is merged into `main` until it has been looked at.
+
+- [ ] P1. Logs with their own named colours. Up to four colours and a note per day.
+- [ ] P2. Save all of it in SQLite.
+- [ ] P3. Home: every log with today's colour. Add, edit and delete a log.
+- [ ] P4. Log screen: year grid and month calendar, tap a day to colour it, highlight one colour.
+- [ ] P5. Check on the emulator: taps, back button, light and dark, reopening.
+
+Left out for now: reminders, widgets, photos, statistics, goals, sharing and export. Streaks and planned days do not fit this version.
+
+The steps below describe the habit version.
 
 Goal: the Mosaic habit tracker as a .NET MAUI app on one Android phone. Screens in C#, data in SQLite.
 Design and rules come from `mosaic-reference/DESIGN.md`.

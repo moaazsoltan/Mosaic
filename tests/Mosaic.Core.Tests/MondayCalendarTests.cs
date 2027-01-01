@@ -1,18 +1,18 @@
 namespace Mosaic.Core.Tests;
 
-public class HabitCalendarTests
+public class MondayCalendarTests
 {
     [Theory]
     [InlineData(2027, 1, 1, 4)] // Friday
     [InlineData(2027, 1, 4, 0)] // Monday
     [InlineData(2027, 1, 3, 6)] // Sunday
     public void WeekdayOf_AnyDay_CountsFromMondayAsZero(int year, int month, int day, int expected) =>
-        Assert.Equal(expected, HabitCalendar.WeekdayOf(new DateOnly(year, month, day)));
+        Assert.Equal(expected, MondayCalendar.WeekdayOf(new DateOnly(year, month, day)));
 
     [Fact]
     public void DaysInMonth_LeapYearFebruary_ListsAll29DaysInOrder()
     {
-        var days = HabitCalendar.DaysInMonth(2028, 2);
+        var days = MondayCalendar.DaysInMonth(2028, 2);
 
         Assert.Equal(29, days.Count);
         Assert.Equal(new DateOnly(2028, 2, 1), days[0]);
