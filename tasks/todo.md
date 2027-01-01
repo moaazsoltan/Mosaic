@@ -36,7 +36,7 @@ Each logic step is test-first: failing test, code to pass it, tidy up, all tests
 - [x] 2. Create the solution and three projects, `git init`, `.gitignore`, and a private GitHub repo. Checked: the empty app built to an APK, the test project ran, and `main` is on GitHub.
 
 ### B. Rules (test-first)
-- [ ] 3. Dates: port the web test "dates cross months, years and clock changes".
+- [x] 3. Dates: port the web test "dates cross months, years and clock changes". Also days to and from `YYYY-MM-DD` text, whatever calendar the phone uses.
 - [ ] 4. Streaks: port the web test "today can still be open, rest days are skipped, gaps end it". Add: an unplanned day counts if done.
 - [ ] 5. Line under the date: "3 left today", "All done for today", "Nothing planned today", or blank with no habits.
 - [ ] 6. Habit checks: name needed, 60 characters at most, at least one day. New habits get the next colour and pattern.
