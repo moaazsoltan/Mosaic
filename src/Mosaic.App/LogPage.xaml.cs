@@ -58,12 +58,17 @@ public partial class LogPage : ContentPage, IRefreshable
 		Next.Opacity = Next.IsEnabled ? 1 : 0.3;
 		YearTab.Style = TabStyle(showYear);
 		MonthTab.Style = TabStyle(!showYear);
+		SemanticProperties.SetDescription(YearTab, showYear ? "Year, selected" : "Year");
+		SemanticProperties.SetDescription(MonthTab, showYear ? "Month" : "Month, selected");
 		YearView.IsVisible = showYear;
-		MonthView.IsVisible = !showYear;
+		MonthGrid.IsVisible = !showYear;
+		var beside = showYear && !Ui.HasLargeText;
+		KeyBeside.IsVisible = beside;
+		KeyBelow.IsVisible = !beside;
 
 		if (showYear) YearGrid.Show(log, days, month.Year, today, highlighted);
 		else ShowMonth(days, today);
-		ShowKey(showYear ? YearKey : MonthKey);
+		ShowKey(beside ? KeyBeside : KeyBelow);
 	}
 
 	private static Style TabStyle(bool selected) =>
@@ -107,20 +112,41 @@ public partial class LogPage : ContentPage, IRefreshable
 	{
 		var shown = highlighted is { } only ? entry with { ColourIds = [.. entry.ColourIds.Where(id => id == only)] } : entry;
 		var colours = log.ColoursOn(shown);
-		var number = Ui.Text(day.Day.ToString(), day == today ? "HabitName" : "BaseLabel");
-		number.HorizontalOptions = LayoutOptions.Center;
-		if (colours.Count == 0) number.Themed(Label.TextColorProperty, day == today ? "Ink" : "QuietInk");
-		else number.TextColor = colours[colours.Count / 2].GetLuminosity() < 0.5f ? Colors.White : Color.FromArgb("#15284A");
-
 		var cell = new SquareView
 		{
 			Opacity = day > today ? 0.45 : 1,
-			Content = new Grid { Children = { new PixelView { Colours = colours, HasNote = entry.Note.Length > 0, InputTransparent = true }, number } },
+			Content = new Grid { Children = { new PixelView { Colours = colours, HasNote = entry.Note.Length > 0, InputTransparent = true }, CreateNumber(day, shown, isToday: day == today) } },
 		};
 		if (day <= today) cell.OnTap(() => OpenDay(day));
 		var names = entry.ColourIds.Select(id => log.Colours.First(colour => colour.Id == id).Name);
-		SemanticProperties.SetDescription(cell, $"{DayText.FormatLong(day)}, {(entry.ColourIds.Count > 0 ? string.Join(", ", names) : "empty")}");
+		var date = day == today ? "Today" : DayText.FormatLong(day);
+		var note = entry.Note.Length > 0 ? ", has a note" : "";
+		SemanticProperties.SetDescription(cell, $"{date}, {(entry.ColourIds.Count > 0 ? string.Join(", ", names) : "empty")}{note}");
 		return cell;
+	}
+
+	private View CreateNumber(DateOnly day, DayEntry shown, bool isToday)
+	{
+		var number = Ui.Text(day.Day.ToString(), isToday ? "HabitName" : "BaseLabel");
+		number.HorizontalOptions = LayoutOptions.Center;
+		if (shown.ColourIds.Count == 0) return number.Themed(Label.TextColorProperty, isToday ? "Ink" : "QuietInk");
+		if (shown.ColourIds.Count == 1)
+		{
+			var hex = log.Colours.First(colour => colour.Id == shown.ColourIds[0]).Hex;
+			number.TextColor = TextContrast.NeedsWhiteText(hex) ? Colors.White : Color.FromArgb("#15284A");
+			return number;
+		}
+
+		// No text colour reads well across several colours, so the number gets a plain background.
+		return new Border
+		{
+			StrokeThickness = 0,
+			StrokeShape = new Microsoft.Maui.Controls.Shapes.RoundRectangle { CornerRadius = 6 },
+			Padding = new Thickness(4, 0),
+			HorizontalOptions = LayoutOptions.Center,
+			VerticalOptions = LayoutOptions.Center,
+			Content = number,
+		}.Themed(BackgroundColorProperty, "Sheet");
 	}
 
 	/// <summary>What each colour means. Tapping one shows only its days.</summary>
@@ -132,12 +158,12 @@ public partial class LogPage : ContentPage, IRefreshable
 			var isOn = highlighted is null || highlighted == colour.Id;
 			var name = Ui.Text(colour.Name, "SmallQuiet");
 			name.LineBreakMode = LineBreakMode.WordWrap;
-			name.MaximumWidthRequest = showYear ? 68 : 200;
+			name.MaximumWidthRequest = host == KeyBeside ? 68 : 280;
 			var item = new HorizontalStackLayout
 			{
 				Spacing = 8,
 				MinimumHeightRequest = 44,
-				Padding = new Thickness(0, 4, showYear ? 0 : 18, 4),
+				Padding = new Thickness(0, 4, host == KeyBeside ? 0 : 18, 4),
 				Opacity = isOn ? 1 : 0.4,
 				Children =
 				{

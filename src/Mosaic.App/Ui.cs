@@ -13,6 +13,9 @@ public static class Ui
 {
 	public static bool IsDark => Application.Current!.RequestedTheme == AppTheme.Dark;
 
+	/// <summary>Whether the phone's text size is set clearly above normal.</summary>
+	public static bool HasLargeText => Android.App.Application.Context.Resources?.Configuration?.FontScale > 1.1f;
+
 	/// <summary>A theme colour from Colors.xaml, such as "Slot", for drawing right now.</summary>
 	public static Color Theme(string name) => (Color)Application.Current!.Resources[name + (IsDark ? "Dark" : "Light")];
 
@@ -30,6 +33,15 @@ public static class Ui
 		tap.Tapped += (_, _) => action();
 		view.GestureRecognizers.Add(tap);
 		return view;
+	}
+
+	/// <summary>A pixel that can be tapped. TalkBack finds things by touch but not through a drawing, so an empty label lies on top.</summary>
+	public static View PixelButton(PixelView pixel, string description, Action action)
+	{
+		pixel.InputTransparent = true;
+		var button = new Grid { Children = { pixel, new Label() } }.OnTap(action);
+		SemanticProperties.SetDescription(button, description);
+		return button;
 	}
 
 	public static Label Text(string text, string style) =>
