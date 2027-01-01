@@ -47,7 +47,7 @@ Each logic step is test-first: failing test, code to pass it, tidy up, all tests
 - [x] 9. Delete a habit and its history together.
 
 ### D. Screens (checked by running the app against the screenshots)
-- [ ] 10. Colours for light and dark, Gabarito, app icon, the 36 tiles.
+- [x] 10. Colours for light and dark, Gabarito, app icon, the 36 tiles.
 - [ ] 11. Today screen: date, habit rows, streak line, and the "Start with one habit" state.
 - [ ] 12. Tap to lay or remove a tile, with the 0.22 s settle. No animation if the phone has them turned off.
 - [ ] 13. Add and edit sheet, with the delete question.
@@ -61,7 +61,7 @@ Each logic step is test-first: failing test, code to pass it, tidy up, all tests
 - [ ] 19. Short README: how to build, install and update.
 
 ## Needed from you
-- Step 10 onwards: a phone connected by USB with USB debugging on, or approval to install an Android emulator (several GB).
+- Nothing for steps 11 to 17: an Android emulator is installed (a Pixel 7 called `Mosaic`).
 - Step 18: you choose and type the signing key password yourself.
 
 ## Bugs

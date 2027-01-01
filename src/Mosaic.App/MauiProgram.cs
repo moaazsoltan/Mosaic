@@ -11,8 +11,9 @@ public static class MauiProgram
 			.UseMauiApp<App>()
 			.ConfigureFonts(fonts =>
 			{
-				fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
-				fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
+				fonts.AddFont("Gabarito-Regular.ttf", "Gabarito");
+				fonts.AddFont("Gabarito-SemiBold.ttf", "GabaritoSemiBold");
+				fonts.AddFont("Gabarito-Bold.ttf", "GabaritoBold");
 			});
 
 #if DEBUG
