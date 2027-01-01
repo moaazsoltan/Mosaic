@@ -1,88 +1,57 @@
 # Mosaic for Android: plan
 
-**Status: trying a Pixa-style version on `feature/pixel-logs` (asked for 2027-01-01). `main` keeps the habit version up to step 11; step 12 is parked on `feature/tap-tiles`.**
+**Status: the Pixa-style version replaced the habit tracker on `main` on 2027-01-01. Four steps are left.**
 
-## Pixa-style version
+Goal: a "year in pixels" app in .NET MAUI for one Android phone. You keep logs, name your own colours, and colour in one pixel a day. Screens in C#, data in SQLite.
+Colours and font come from `mosaic-reference/DESIGN.md`. Its habit screens and streak rules no longer apply.
 
-Built in one go so it can be judged as a working app. Nothing is merged into `main` until it has been looked at.
-
-- [x] P1. Logs with their own named colours. Up to four colours and a note per day.
-- [x] P2. Save all of it in SQLite.
-- [x] P3. Home: every log with today's colour. Add, edit and delete a log.
-- [x] P4. Log screen: year grid and month calendar, tap a day to colour it, highlight one colour.
-- [x] P5. Check on the emulator: taps, back button, light and dark, reopening.
-
-Left out for now: reminders, widgets, photos, statistics, goals, sharing and export. Streaks and planned days do not fit this version.
-
-The steps below describe the habit version.
-
-Goal: the Mosaic habit tracker as a .NET MAUI app on one Android phone. Screens in C#, data in SQLite.
-Design and rules come from `mosaic-reference/DESIGN.md`.
-
-Not building: server, sync, login, backup, reminders, other platforms.
+Not building: server, sync, login, backup, other platforms. Left out for now: reminders, widgets, photos, statistics, goals, sharing and export.
 
 ## Structure
 
 | Project | What it holds | Why separate |
 | --- | --- | --- |
-| `src/Mosaic.Core` | Dates, streaks, habits, the SQLite store | No Android code, so its tests run on the PC in seconds |
-| `src/Mosaic.App` | Screens, tile images, fonts, Android settings | Needs the Android tools to build |
+| `src/Mosaic.Core` | Dates, logs, days, where each pixel sits, the SQLite store | No Android code, so its tests run on the PC in seconds |
+| `src/Mosaic.App` | Screens, fonts, Android settings | Needs the Android tools to build |
 | `tests/Mosaic.Core.Tests` | xUnit tests | |
 
 - Days are `DateOnly` in code and `YYYY-MM-DD` text in the database. `DateOnly` has no time or time zone, so a day cannot shift.
-- The store sits behind an interface (`IHabitStore`), because storage is the part most likely to change.
+- The store sits behind an interface (`ILogStore`), because storage is the part most likely to change.
 - "Today" comes from .NET's built-in `TimeProvider`, so tests can set the date.
-- Package: `Microsoft.Data.Sqlite`. It lets the database itself enforce "one tick per habit per day" with a two-column key. The alternative, `sqlite-net-pcl`, needs less code but does not support such keys.
 
 ## Git
 
 - `main` always builds and passes its tests.
-- From step 3 on, each feature gets its own branch, such as `feature/streaks`. It is merged into `main` once checked.
+- Each feature gets its own branch. It is merged into `main` once checked.
 - The signing key and its password never go into the repo.
 - Claude commits and merges locally. Pushing is done from GitHub Desktop.
 
-## Steps
+## Done
 
-Each logic step is test-first: failing test, code to pass it, tidy up, all tests green.
+- [x] Tools, solution, projects and GitHub repo.
+- [x] Colours for light and dark, Gabarito, app icon.
+- [x] Logs with their own named colours. Up to four colours and a note per day, saved in SQLite.
+- [x] Home: every log with today's colour. Add, edit and delete a log.
+- [x] Log screen: year grid and month calendar, tap a day to colour it, highlight one colour.
+- [x] Checked on the emulator: taps, back button, light and dark, reopening.
 
-### A. Set up
-- [x] 1. Install the tools: `maui-android` workload, Microsoft OpenJDK 21, Android SDK (in `C:\Android\Sdk`). Checked: an empty MAUI app built to an APK with 0 warnings and 0 errors.
-- [x] 2. Create the solution and three projects, `git init`, `.gitignore`, and a private GitHub repo. Checked: the empty app built to an APK, the test project ran, and `main` is on GitHub.
+## Left
 
-### B. Rules (test-first)
-- [x] 3. Dates: port the web test "dates cross months, years and clock changes". Also days to and from `YYYY-MM-DD` text, whatever calendar the phone uses.
-- [x] 4. Streaks: port the web test "today can still be open, rest days are skipped, gaps end it". Also: an unplanned day counts if done, and no history counts as 0.
-- [x] 5. Line under the date: "3 left today", "All done for today", "Nothing planned today", or blank with no habits.
-- [x] 6. Habit checks: name needed, spaces trimmed, 60 characters at most, at least one day. New habits start on every day, with the colour and pattern after the newest habit's.
+- [ ] 1. Private and up to date: turn off Android's automatic cloud backup, remove the internet permissions, and move to the new day when midnight passes while the app is open.
+- [ ] 2. Full check: all tests, large text, TalkBack labels, longest names, many colours, Turkish letters, late-evening taps.
+- [ ] 3. Signed APK, installed on the phone. The signing key must be kept: without it, updates mean uninstalling, which deletes her logs.
+- [ ] 4. Short README: how to build, install and update.
 
-### C. Storage (test-first, against a real temporary SQLite file)
-- [x] 7. Add, edit and list habits, oldest first. They are still there after reopening.
-- [x] 8. Lay and remove a tile. One tick per habit per day.
-- [x] 9. Delete a habit and its history together.
+Needed from you: in step 3, you choose and type the signing key password yourself.
 
-### D. Screens (checked by running the app against the screenshots)
-- [x] 10. Colours for light and dark, Gabarito, app icon, the 36 tiles.
-- [x] 11. Today screen: date, habit rows, streak line, and the "Start with one habit" state.
-- [ ] 12. Tap to lay or remove a tile, with the 0.22 s settle. No animation if the phone has them turned off.
-- [ ] 13. Add and edit sheet, with the delete question.
-- [ ] 14. History sheet: month grid, arrows, correcting past days.
-- [ ] 15. Year view in the History sheet, inspired by Pixa: 12 month columns by 31 day rows, one small square per day in the habit's colour. Arrows change year, but not past this one. Squares are too small to tap well, so tapping a month opens it in the month view, where days can be corrected.
-- [ ] 16. Refresh when the app is reopened, and when midnight passes while it is open.
+## The habit version
 
-### E. Finish
-- [ ] 17. Turn off Android's automatic cloud backup, which is on by default. Check the app asks for no internet permission.
-- [ ] 18. Full check: all tests, light and dark, large text, TalkBack labels, a 60-character name, Turkish letters, late-evening taps.
-- [ ] 19. Signed APK, installed on the phone. The signing key must be kept: without it, updates mean uninstalling, which deletes her history.
-- [ ] 20. Short README: how to build, install and update.
-
-## Needed from you
-- Nothing for steps 11 to 18: an Android emulator is installed (a Pixel 7 called `Mosaic`).
-- Step 19: you choose and type the signing key password yourself.
+It is in the history up to commit `2f67234`. Its unfinished tile tapping is on `feature/tap-tiles`.
 
 ## Bugs
 
 | Bug | Where | Severity | Status |
 |-----|-------|----------|--------|
-| The web history sheet says "1 in a row now", but DESIGN.md shows streaks only from 2 up. Proposed for the new app: show the streak sentence from 2 up, otherwise leave it out. This also drops "No streak right now", which reads as a small guilt note. | `mosaic-reference/web-source/app.js`, `renderDetail` | Low | open |
-| If saving fails, the web app still shows the tile as laid. The new app will save first, then show it. | `mosaic-reference/web-source/app.js`, `save` | Medium | open |
-| The web version picks the next colour by counting habits, so deleting one and adding another can repeat a colour and pattern. The new app continues from the newest habit. | `mosaic-reference/web-source/app.js`, `openEdit` | Low | fixed in step 6 |
+| The web history sheet says "1 in a row now", but DESIGN.md shows streaks only from 2 up. | `mosaic-reference/web-source/app.js`, `renderDetail` | Low | no longer applies: no streaks |
+| If saving fails, the web app still shows the tile as laid. | `mosaic-reference/web-source/app.js`, `save` | Medium | avoided: the new app saves first, then shows it |
+| The web version can repeat a colour and pattern after a delete. | `mosaic-reference/web-source/app.js`, `openEdit` | Low | no longer applies: colours are chosen by hand |
