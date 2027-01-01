@@ -495,9 +495,5 @@ $RECYCLE.BIN/
 *.apk
 *.aab
 .env
-# The extracted folder is committed instead.
+# The first design files. Not part of the app.
 mosaic-reference.zip
-
-# Signing keys never go in the repo
-*.keystore
-*.jks

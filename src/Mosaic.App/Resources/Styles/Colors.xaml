@@ -1,7 +1,7 @@
 <ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
                     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
 
-    <!-- From DESIGN.md. Android's own copies are in Platforms/Android/Resources/values and values-night. -->
+    <!-- Android's own copies are in Platforms/Android/Resources/values and values-night. -->
     <Color x:Key="WallLight">#E6EEF2</Color>
     <Color x:Key="WallDark">#142033</Color>
     <Color x:Key="SlotLight">#D3DFE6</Color>
