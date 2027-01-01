@@ -11,4 +11,7 @@ public static class DayText
 
     public static DateOnly Parse(string text) =>
         DateOnly.ParseExact(text, Pattern, CultureInfo.InvariantCulture);
+
+    /// <summary>For people to read, such as "Friday 1 January".</summary>
+    public static string FormatLong(DateOnly day) => day.ToString("dddd d MMMM", CultureInfo.InvariantCulture);
 }

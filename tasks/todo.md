@@ -48,7 +48,7 @@ Each logic step is test-first: failing test, code to pass it, tidy up, all tests
 
 ### D. Screens (checked by running the app against the screenshots)
 - [x] 10. Colours for light and dark, Gabarito, app icon, the 36 tiles.
-- [ ] 11. Today screen: date, habit rows, streak line, and the "Start with one habit" state.
+- [x] 11. Today screen: date, habit rows, streak line, and the "Start with one habit" state.
 - [ ] 12. Tap to lay or remove a tile, with the 0.22 s settle. No animation if the phone has them turned off.
 - [ ] 13. Add and edit sheet, with the delete question.
 - [ ] 14. History sheet: month grid, arrows, correcting past days.

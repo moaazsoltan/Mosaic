@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<local:SquareView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                  xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                  xmlns:local="clr-namespace:Mosaic.App"
+                  xmlns:core="clr-namespace:Mosaic.Core;assembly=Mosaic.Core"
+                  x:Class="Mosaic.App.TileView"
+                  x:DataType="core:DayTile"
+                  SemanticProperties.Description="{Binding Description}">
+    <Border StrokeThickness="0" StrokeShape="RoundRectangle 4"
+            BackgroundColor="{AppThemeBinding Light={StaticResource SlotLight}, Dark={StaticResource SlotDark}}">
+        <Border.Triggers>
+            <DataTrigger TargetType="Border" Binding="{Binding IsToday}" Value="True">
+                <Setter Property="StrokeShape" Value="RoundRectangle 6" />
+            </DataTrigger>
+            <!-- Not planned and not done: an outline only -->
+            <MultiTrigger TargetType="Border">
+                <MultiTrigger.Conditions>
+                    <BindingCondition Binding="{Binding IsPlanned}" Value="False" />
+                    <BindingCondition Binding="{Binding IsDone}" Value="False" />
+                </MultiTrigger.Conditions>
+                <Setter Property="BackgroundColor" Value="Transparent" />
+                <Setter Property="StrokeThickness" Value="2" />
+                <Setter Property="Stroke" Value="{AppThemeBinding Light={StaticResource SlotLight}, Dark={StaticResource SlotDark}}" />
+            </MultiTrigger>
+        </Border.Triggers>
+        <Image Source="{Binding ImageName, StringFormat='{0}.png'}" IsVisible="{Binding IsDone}" Aspect="Fill" />
+    </Border>
+</local:SquareView>
