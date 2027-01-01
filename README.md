@@ -2,7 +2,28 @@
 
 A year-in-pixels app for Android. Make a log (mood, sleep, reading), give each colour a meaning, and colour in one pixel a day.
 
+| Home | Year | Month | A day | Dark |
+| --- | --- | --- | --- | --- |
+| ![Three logs with today's colour](docs/screenshots/home.png) | ![A year of mood pixels](docs/screenshots/year.png) | ![One month as a calendar](docs/screenshots/month.png) | ![Choosing colours and a note for a day](docs/screenshots/day.png) | ![The year in dark mode](docs/screenshots/year-dark.png) |
+
+*The screenshots show sample data.*
+
+- Up to four colours and a note per day
+- A year grid and a month calendar, with any one colour highlighted
+- Your own colour names, from ready colours or ones you mix
+- Light and dark mode, large text, and the TalkBack screen reader
+
 Everything stays in a database on the phone. There is no account, server or backup, so **uninstalling the app or losing the phone loses the logs**.
+
+## How it is built
+
+C# and .NET MAUI, with SQLite for storage and xUnit for tests.
+
+- **Rules and screens are separate projects.** `Mosaic.Core` has no Android code, so its tests run on a PC in seconds.
+- **A day is a `DateOnly`**, with no time or time zone, so a late-evening entry cannot slip to another date.
+- **The current date comes from `TimeProvider`**, so tests can set it.
+- **Storage sits behind an interface**, `ILogStore`. The app saves first and shows the change after.
+- **The year grid is one drawing**, not hundreds of separate controls.
 
 ## What you need
 
@@ -60,3 +81,9 @@ Never change `ApplicationId`. Android would treat it as a different app, with no
 - `src\Mosaic.App`: the screens
 - `tests\Mosaic.Core.Tests`: tests for the rules and storage
 - `tasks\todo.md`: the plan and the list of known bugs
+
+## Credits and licence
+
+Inspired by [Pixa](https://www.pixaapp.com/). Mosaic is a separate project, not affiliated with it.
+
+The code is under the [MIT licence](LICENSE). The Gabarito font is by the Gabarito Project Authors, under the [SIL Open Font License](src/Mosaic.App/Resources/Fonts/OFL.txt).
