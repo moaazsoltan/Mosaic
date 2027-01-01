@@ -39,7 +39,7 @@ Each logic step is test-first: failing test, code to pass it, tidy up, all tests
 - [x] 3. Dates: port the web test "dates cross months, years and clock changes". Also days to and from `YYYY-MM-DD` text, whatever calendar the phone uses.
 - [x] 4. Streaks: port the web test "today can still be open, rest days are skipped, gaps end it". Also: an unplanned day counts if done, and no history counts as 0.
 - [x] 5. Line under the date: "3 left today", "All done for today", "Nothing planned today", or blank with no habits.
-- [ ] 6. Habit checks: name needed, 60 characters at most, at least one day. New habits get the next colour and pattern.
+- [x] 6. Habit checks: name needed, spaces trimmed, 60 characters at most, at least one day. New habits start on every day, with the colour and pattern after the newest habit's.
 
 ### C. Storage (test-first, against a real temporary SQLite file)
 - [ ] 7. Add, edit and list habits, oldest first. They are still there after reopening.
@@ -70,3 +70,4 @@ Each logic step is test-first: failing test, code to pass it, tidy up, all tests
 |-----|-------|----------|--------|
 | The web history sheet says "1 in a row now", but DESIGN.md shows streaks only from 2 up. Proposed for the new app: show the streak sentence from 2 up, otherwise leave it out. This also drops "No streak right now", which reads as a small guilt note. | `mosaic-reference/web-source/app.js`, `renderDetail` | Low | open |
 | If saving fails, the web app still shows the tile as laid. The new app will save first, then show it. | `mosaic-reference/web-source/app.js`, `save` | Medium | open |
+| The web version picks the next colour by counting habits, so deleting one and adding another can repeat a colour and pattern. The new app continues from the newest habit. | `mosaic-reference/web-source/app.js`, `openEdit` | Low | fixed in step 6 |

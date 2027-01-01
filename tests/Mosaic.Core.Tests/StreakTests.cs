@@ -2,8 +2,8 @@ namespace Mosaic.Core.Tests;
 
 public class StreakTests
 {
-    private static readonly Habit EveryDay = new(Guid.NewGuid(), new HashSet<int> { 0, 1, 2, 3, 4, 5, 6 });
-    private static readonly Habit MondayToFriday = new(Guid.NewGuid(), new HashSet<int> { 0, 1, 2, 3, 4 });
+    private static readonly Habit EveryDay = TestHabits.PlannedOn(0, 1, 2, 3, 4, 5, 6);
+    private static readonly Habit MondayToFriday = TestHabits.PlannedOn(0, 1, 2, 3, 4);
     private static readonly DateOnly NewYear = new(2027, 1, 1); // a Friday
 
     private static HashSet<DateOnly> Done(params string[] days) => [.. days.Select(DayText.Parse)];
