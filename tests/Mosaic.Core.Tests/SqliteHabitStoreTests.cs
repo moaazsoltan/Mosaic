@@ -2,6 +2,8 @@ namespace Mosaic.Core.Tests;
 
 public sealed class SqliteHabitStoreTests : IDisposable
 {
+    private static readonly DateOnly NewYear = new(2027, 1, 1);
+
     private readonly string path = Path.Combine(Path.GetTempPath(), $"mosaic-test-{Guid.NewGuid()}.db");
     private SqliteHabitStore store;
 
@@ -11,6 +13,13 @@ public sealed class SqliteHabitStoreTests : IDisposable
     {
         store.Dispose();
         File.Delete(path);
+    }
+
+    private Guid SaveHabit(string name)
+    {
+        var habit = TestHabits.Named(name);
+        store.Save(habit);
+        return habit.Id;
     }
 
     [Fact]
@@ -59,5 +68,54 @@ public sealed class SqliteHabitStoreTests : IDisposable
         store = new SqliteHabitStore(path);
 
         Assert.Equal("Read", Assert.Single(store.ListHabits()).Name);
+    }
+
+    [Fact]
+    public void LayTile_DatabaseReopened_DayIsStillDone()
+    {
+        var habit = SaveHabit("Read");
+        store.LayTile(habit, NewYear);
+        store.Dispose();
+
+        store = new SqliteHabitStore(path);
+
+        Assert.Equal([NewYear], store.GetDoneDays(habit));
+    }
+
+    [Fact]
+    public void GetDoneDays_TwoHabits_KeepsTheirDaysSeparate()
+    {
+        var read = SaveHabit("Read");
+        var yoga = SaveHabit("Yoga");
+
+        store.LayTile(read, NewYear);
+
+        Assert.Empty(store.GetDoneDays(yoga));
+    }
+
+    [Fact]
+    public void LayTile_AlreadyLaid_StaysDoneOnce()
+    {
+        var habit = SaveHabit("Read");
+        store.LayTile(habit, NewYear);
+
+        store.LayTile(habit, NewYear);
+
+        Assert.Equal([NewYear], store.GetDoneDays(habit));
+    }
+
+    [Fact]
+    public void RemoveTile_LaidTile_RemovesOnlyThatHabitAndDay()
+    {
+        var read = SaveHabit("Read");
+        var yoga = SaveHabit("Yoga");
+        store.LayTile(read, NewYear);
+        store.LayTile(read, NewYear.AddDays(-1));
+        store.LayTile(yoga, NewYear);
+
+        store.RemoveTile(read, NewYear);
+
+        Assert.Equal([NewYear.AddDays(-1)], store.GetDoneDays(read));
+        Assert.Equal([NewYear], store.GetDoneDays(yoga));
     }
 }

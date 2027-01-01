@@ -2,7 +2,7 @@ using Microsoft.Data.Sqlite;
 
 namespace Mosaic.Core;
 
-/// <summary>Keeps habits in one SQLite file on the phone.</summary>
+/// <summary>Keeps habits and their tiles in one SQLite file on the phone.</summary>
 public sealed class SqliteHabitStore : IHabitStore, IDisposable
 {
     private readonly SqliteConnection connection;
@@ -43,7 +43,31 @@ public sealed class SqliteHabitStore : IHabitStore, IDisposable
         return habits;
     }
 
+    public void LayTile(Guid habitId, DateOnly day) =>
+        ChangeTile("INSERT INTO tick (habit_id, day) VALUES ($habit, $day) ON CONFLICT DO NOTHING", habitId, day);
+
+    public void RemoveTile(Guid habitId, DateOnly day) =>
+        ChangeTile("DELETE FROM tick WHERE habit_id = $habit AND day = $day", habitId, day);
+
+    public IReadOnlySet<DateOnly> GetDoneDays(Guid habitId)
+    {
+        using var command = CreateCommand("SELECT day FROM tick WHERE habit_id = $habit");
+        command.Parameters.AddWithValue("$habit", habitId.ToString());
+        using var reader = command.ExecuteReader();
+        var days = new HashSet<DateOnly>();
+        while (reader.Read()) days.Add(DayText.Parse(reader.GetString(0)));
+        return days;
+    }
+
     public void Dispose() => connection.Dispose();
+
+    private void ChangeTile(string sql, Guid habitId, DateOnly day)
+    {
+        using var command = CreateCommand(sql);
+        command.Parameters.AddWithValue("$habit", habitId.ToString());
+        command.Parameters.AddWithValue("$day", DayText.Format(day));
+        command.ExecuteNonQuery();
+    }
 
     private void CreateTables()
     {
@@ -54,7 +78,11 @@ public sealed class SqliteHabitStore : IHabitStore, IDisposable
                 name TEXT NOT NULL,
                 days TEXT NOT NULL, -- '024' is Monday, Wednesday and Friday
                 colour INTEGER NOT NULL,
-                pattern INTEGER NOT NULL)
+                pattern INTEGER NOT NULL);
+            CREATE TABLE IF NOT EXISTS tick (
+                habit_id TEXT NOT NULL,
+                day TEXT NOT NULL, -- YYYY-MM-DD
+                PRIMARY KEY (habit_id, day)) -- one per habit per day
             """);
         command.ExecuteNonQuery();
     }
